@@ -6,6 +6,11 @@ subject content sits in the subject folders (`spanish/`, `biology/`, …).
 
 - Add a topic: add an entry to that subject's `topics` in `SUBJECT_HOMES`, a
   `render…()` function, and a line in `renderContent()`.
+- Spanish phrases (`spanish-phrases`): content in `spanish/phrases/data.json` (ids `es-001`…`es-100`,
+  ten topics; optional `narration` is what the voice reads instead of the display text). Audio is one
+  MP3 per phrase in `spanish/audio/`, made with `spanish/phrases/build_audio.py` (ElevenLabs; key from
+  `ELEVENLABS_API_KEY` or the localmusic secrets folder, never committed). A phrase with no MP3 falls
+  back to `/tts?lang=es` and then the browser's own voice, so the page works before clips exist.
 - Run locally: `./run.sh` (port 2009). To test without touching the live server:
   `python -c "import app; app.PORT=2019; app.main()"`.
 - Mobile first: the main user reads this on a phone, so check layouts at ~375px wide.

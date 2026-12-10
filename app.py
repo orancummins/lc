@@ -36,6 +36,23 @@ with open(os.path.join(STATIC_BASE, "irish", "verbs", "data.json"), encoding="ut
 with open(os.path.join(STATIC_BASE, "spanish", "verbs", "data.json"), encoding="utf-8") as _f:
     SPANISH_VERBS = json.load(_f)
 
+# Spanish "Frases": 100 phrases in ten topics. Audio is one MP3 per phrase under spanish/audio/
+# (made by spanish/phrases/build_audio.py). A phrase whose clip is missing gets audioUrl None and the
+# browser falls back to the /tts endpoint, so the page works before the recordings exist.
+with open(os.path.join(STATIC_BASE, "spanish", "phrases", "data.json"), encoding="utf-8") as _f:
+    SPANISH_PHRASES = json.load(_f)
+
+
+def _spanish_phrases_payload() -> dict:
+    phrases = []
+    for p in SPANISH_PHRASES["phrases"]:
+        rec = dict(p)
+        url = rec.get("audioUrl")
+        if not url or not os.path.isfile(os.path.join(STATIC_BASE, *url.split("/"))):
+            rec["audioUrl"] = None
+        phrases.append(rec)
+    return {"topics": SPANISH_PHRASES["topics"], "phrases": phrases}
+
 
 def _load_micro_images() -> list[str]:
   folder = os.path.join(STATIC_BASE, "biology", "micro")
@@ -53,7 +70,7 @@ BIOLOGY_MICRO_IMAGES = _load_micro_images()
 # Changes on every deploy (code or verb data), so open tabs can tell they are stale.
 def _build_id() -> str:
     h = hashlib.sha1()
-    for rel in ("app.py", "irish/verbs/data.json", "spanish/verbs/data.json", "irish/wotd/words.json"):
+    for rel in ("app.py", "irish/verbs/data.json", "spanish/verbs/data.json", "spanish/phrases/data.json", "irish/wotd/words.json"):
         with open(os.path.join(STATIC_BASE, rel), "rb") as f:
             h.update(f.read())
     return h.hexdigest()[:12]
@@ -575,6 +592,106 @@ INDEX_HTML = r"""<!doctype html>
   .sv-score{font-size:40px;font-weight:900;color:#ea580c}
   .sv-missed{margin-top:6px}
   @media (max-width:560px){ .sv-prompt{font-size:21px} .sv-quiz{padding:16px} .sv-qhead{flex-direction:column;align-items:flex-start;gap:10px} .sv-qhead .sv-scene{font-size:28px;padding:8px 10px} }
+  /* ── Spanish phrases (Frases) ─────────────────────── */
+  .sp-wrap{max-width:760px;margin:0 auto;display:grid;gap:16px}
+  .sp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .sp-topic-name{font-weight:800;color:#9a3412;font-size:15px}
+  .sp-topic-name span{color:var(--muted);font-weight:600}
+  .sp-pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#334155}
+  .sp-continue{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    border:none;border-radius:18px;padding:16px 18px;color:#fff;
+    background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 12px 30px rgba(249,115,22,.28);
+  }
+  .sp-continue .big{font-size:17px;font-weight:900}
+  .sp-continue .small{font-size:13px;opacity:.9}
+  .sp-continue .go{margin-left:auto;font-size:22px;font-weight:900}
+  .sp-bar{height:10px;background:#ffedd5;border-radius:999px;overflow:hidden}
+  .sp-bar div{height:100%;background:linear-gradient(90deg,#fb923c,#ea580c);border-radius:999px;transition:width .4s ease}
+  .sp-overall{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
+  .sp-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .sp-topic{
+    text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;
+    display:grid;grid-template-columns:44px 1fr;gap:4px 12px;align-items:center;box-shadow:var(--shadow);
+    transition:transform .15s ease,box-shadow .15s ease;color:var(--ink);font:inherit;
+  }
+  .sp-topic:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,23,42,.12)}
+  .sp-topic .ic{font-size:30px;grid-row:span 3;text-align:center}
+  .sp-topic .n{font-size:12px;font-weight:800;color:#ea580c;letter-spacing:.04em}
+  .sp-topic .t{font-size:16px;font-weight:800}
+  .sp-topic .e{font-size:13px;color:var(--muted)}
+  .sp-topic .mini{grid-column:2;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+  .sp-topic .mini .sp-bar{flex:1;height:6px}
+  .sp-topic.done .n{color:#047857}
+  .sp-dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .sp-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fdba74;background:#fff;padding:0;cursor:pointer}
+  .sp-dot.heard{background:#fdba74}
+  .sp-dot.said{background:#f97316;border-color:#f97316}
+  .sp-dot.cur{box-shadow:0 0 0 3px rgba(249,115,22,.3);transform:scale(1.2)}
+  .sp-card{
+    background:linear-gradient(160deg,#fff 60%,#fff7ed);border-radius:26px;padding:26px 22px;display:grid;gap:18px;
+    box-shadow:0 18px 50px rgba(249,115,22,.16);border:1px solid rgba(249,115,22,.18);
+  }
+  .sp-pos{font-size:13px;font-weight:800;color:#ea580c;letter-spacing:.06em;text-transform:uppercase}
+  .sp-es{font-size:28px;font-weight:900;line-height:1.3;color:#0f172a;margin:0;transition:filter .3s ease}
+  .sp-es.hidden-text{filter:blur(9px);user-select:none}
+  .sp-es b{background:linear-gradient(transparent 60%,rgba(251,146,60,.4) 60%)}
+  .sp-reveal-es{justify-self:start;border:1px dashed #fdba74;background:#fff;color:#c2410c;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer}
+  .sp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sp-play,.sp-toggle,.sp-mic,.sp-nav button,.sp-btn{
+    border:none;border-radius:16px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;
+  }
+  .sp-play{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;box-shadow:0 10px 24px rgba(249,115,22,.3)}
+  .sp-play.playing{background:linear-gradient(135deg,#fb923c,#f97316);animation:spPulse 1.2s ease infinite}
+  .sp-play.loading{opacity:.75}
+  .sp-play.failed{background:#fee2e2;color:#991b1b;box-shadow:none}
+  @keyframes spPulse{0%,100%{box-shadow:0 10px 24px rgba(249,115,22,.3)}50%{box-shadow:0 0 0 10px rgba(249,115,22,.12)}}
+  .sp-toggle{background:#fff;color:#9a3412;border:1px solid #fed7aa}
+  .sp-toggle[aria-expanded="true"]{background:#fff7ed}
+  .sp-en{font-size:19px;color:#334155;line-height:1.45;margin:0;padding:12px 16px;background:#fff;border-left:4px solid #fdba74;border-radius:0 12px 12px 0;animation:wdPop .25s ease}
+  .sp-en[hidden]{display:none}
+  .sp-status{font-size:13px;color:#991b1b;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sp-status button{border:1px solid #fecaca;background:#fff;color:#991b1b;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer;font-size:13px}
+  .sp-turn{border-top:1px dashed #fed7aa;padding-top:16px;display:grid;gap:10px}
+  .sp-turn h4{margin:0;font-size:14px;color:#9a3412;display:flex;align-items:center;gap:8px}
+  .sp-turn p{margin:0;font-size:14px;color:#475569}
+  .sp-mic{background:#0f172a;color:#fff}
+  .sp-mic.listening{background:#dc2626;animation:spPulse 1s ease infinite}
+  .sp-mic:disabled{opacity:.5;cursor:default}
+  .sp-result{font-size:15px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+  .sp-result.good{background:#ecfdf5;border-color:#a7f3d0}
+  .sp-result.ok{background:#fffbeb;border-color:#fde68a}
+  .sp-result.bad{background:#fef2f2;border-color:#fecaca}
+  .sp-result .w{padding:1px 4px;border-radius:5px}
+  .sp-result .w.hit{background:#bbf7d0;color:#065f46}
+  .sp-result .w.miss{background:#fecaca;color:#991b1b;text-decoration:line-through}
+  .sp-result .heard{color:#475569;font-style:italic;display:block;margin-top:4px}
+  .sp-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .sp-nav button{background:#fff;color:#334155;border:1px solid var(--line)}
+  .sp-nav button.primary{background:#0f172a;color:#fff;border-color:#0f172a}
+  .sp-nav button:disabled{opacity:.35;cursor:default}
+  .sp-btn{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff}
+  .sp-btn.ghost{background:#fff;color:#9a3412;border:1px solid #fed7aa}
+  .sp-end{text-align:center;display:grid;gap:14px;justify-items:center}
+  .sp-end .trophy{font-size:56px;line-height:1}
+  .sp-end h3{margin:0;font-size:26px;color:#9a3412}
+  .sp-end .stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .sp-oral{text-align:left;width:100%;background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:16px;display:grid;gap:10px}
+  .sp-oral h4{margin:0;font-size:15px;color:#9a3412}
+  .sp-oral p{margin:0;font-size:15px;line-height:1.5;color:#334155}
+  .sp-oral i{color:#c2410c;font-style:italic;font-weight:700}
+  .sp-end .sp-actions{width:100%;grid-template-columns:1fr 1fr}
+  .sp-end .sp-actions .full{grid-column:span 2}
+  .sp-kbd{font-size:12px;color:var(--muted);text-align:center}
+  .sp-wrap button:focus-visible,.sp-topic:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+  @media (max-width:560px){
+    .sp-card{padding:20px 16px;border-radius:20px}
+    .sp-es{font-size:24px}
+    .sp-en{font-size:17px}
+    .sp-actions{grid-template-columns:1fr}
+    .sp-kbd{display:none}
+  }
   /* ── Maths teal theme ─────────────────────────────── */
   body.maths .tab.active{
     background:linear-gradient(135deg,#0d9488,#059669);
@@ -971,6 +1088,7 @@ INDEX_HTML = r"""<!doctype html>
 const SUBJECTS = __SUBJECTS__;
 const VERBS = __VERBS__;
 const SPANISH_VERBS = __SPANISH_VERBS__;
+const SPANISH_PHRASES = __SPANISH_PHRASES__;
 const IRISH_WOTD = __IRISH_WOTD__;
 const BIOLOGY_MICRO_IMAGES = __BIOLOGY_MICRO_IMAGES__;
 const PAST_PAPERS = __PAST_PAPERS__;
@@ -1067,8 +1185,9 @@ const SUBJECT_HOMES = {
     ]
   },
   'Spanish': {
-    banner: { title:'Español', desc:'Spanish language revision — verb flashcards, reading vocabulary and past exam papers.' },
+    banner: { title:'Español', desc:'Spanish language revision — 100 spoken phrases, verb flashcards, reading vocabulary and past exam papers.' },
     topics: [
+      { key:'spanish-phrases', icon:'🗣️', title:'Frases · 100 Phrases', desc:'Listen, read and say 100 Leaving Cert phrases in ten topics — real Spanish audio, hidden English, and a microphone check for your pronunciation.' },
       { key:'spanish-verbs', icon:'🃏', title:'Verbos · 50 Verbs', desc:'Swipeable flashcards covering present, preterite and future tenses for 50 essential verbs.' },
       { key:'spanish-vocab', icon:'📖', title:'Vocabulario de lectura', desc:'13 linking words for reading comprehension (según, aunque, sin embargo…) — flashcards, a quick quiz and fill-the-gap.' },
       { key:'pastpapers', icon:'📄', title:'Past Papers', desc:'Leaving Cert Spanish papers and aural audio files from recent years.', isPP:true },
@@ -1773,6 +1892,7 @@ function renderTabs(){
 }
 
 function renderContent(){
+  spStop();  // leaving or re-entering any page silences the phrase audio
   if(activeView === 'home'){ renderHome(active); return; }
   if(activeView === 'pastpapers'){ renderPastPapers(active); return; }
   if(activeView === 'maths-stats'){ renderMaths(); return; }
@@ -1781,6 +1901,7 @@ function renderContent(){
   if(activeView === 'irish-verbs'){ renderIrishVerbs(); return; }
   if(activeView === 'spanish-verbs'){ renderSpanishVerbs(); return; }
   if(activeView === 'spanish-vocab'){ renderSpanishVocab(); return; }
+  if(activeView === 'spanish-phrases'){ renderSpanishPhrases(); return; }
   if(activeView === 'bio-micro'){ renderBiology(); return; }
   if(activeView === 'bio-photo'){ renderPhotosynthesis(); return; }
   if(activeView === 'art-impressionism'){ renderArt(); return; }
@@ -2139,6 +2260,362 @@ function svRenderResults(state){
   if(rm) rm.onclick = () => svStartQuiz(state.mode, state.missed);
 }
 
+// ── Spanish phrases (Frases): listen, read, say ──────────────
+// 100 phrases in ten topics. One card at a time: Spanish text, real audio (MP3 when
+// recorded, server/browser speech otherwise), English hidden until asked for, and a
+// microphone check that compares what the learner said with the phrase.
+let spTopic = null;      // topic key, or null for the topic list
+let spIndex = 0;         // phrase position inside the topic
+let spDone = false;      // end-of-set screen
+let spListenFirst = false;
+const spAudio = { el:null, token:0 };
+let spRec = null;
+
+function spTopics(){ return SPANISH_PHRASES.topics; }
+function spTopicPhrases(key){
+  return SPANISH_PHRASES.phrases.filter(p => p.topic === key).sort((a, b) => a.order - b.order);
+}
+function spState(){
+  try{ return JSON.parse(localStorage.getItem('esPhrases') || '{}') || {}; }catch(e){ return {}; }
+}
+function spSave(fn){
+  const s = spState();
+  s.heard = s.heard || {}; s.said = s.said || {}; s.pos = s.pos || {};
+  fn(s);
+  try{ localStorage.setItem('esPhrases', JSON.stringify(s)); }catch(e){}
+}
+function spBase(){
+  let b = window.location.pathname;
+  if(b.endsWith('/index.html')) b = b.slice(0, -'index.html'.length);
+  else if(!b.endsWith('/')) b += '/';
+  return b;
+}
+function spNarration(p){ return (p.narration || p.spanish).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+function spStop(){
+  spAudio.token++;
+  if(spAudio.el){
+    try{ spAudio.el.pause(); spAudio.el.removeAttribute('src'); spAudio.el.load(); }catch(e){}
+  }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(spRec){ try{ spRec.abort(); }catch(e){} spRec = null; }
+}
+
+// Plays one phrase. Order of sources: the recorded MP3, the server's Spanish speech, the browser's own voice.
+// setState(kind) updates the button: loading | playing | replay | failed.
+function spPlay(p, setState){
+  spStop();
+  const token = spAudio.token;
+  const el = spAudio.el || (spAudio.el = new Audio());
+  el.preload = 'auto';
+  const sources = [];
+  if(p.audioUrl) sources.push(p.audioUrl);
+  sources.push(spBase() + 'tts?lang=es&text=' + encodeURIComponent(spNarration(p)));
+  let i = 0;
+  setState('loading');
+  const live = () => token === spAudio.token;
+  const speakFallback = () => {
+    if(!live()) return;
+    if(!window.speechSynthesis){ setState('failed'); return; }
+    const utt = new SpeechSynthesisUtterance(spNarration(p).replace('...', ''));
+    utt.lang = 'es-ES';
+    const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('es'));
+    if(v) utt.voice = v;
+    utt.onstart = () => { if(live()) setState('playing'); };
+    utt.onend = () => { if(live()) setState('replay'); };
+    utt.onerror = () => { if(live()) setState('failed'); };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utt);
+    // Some browsers never fire onstart: give up on the spinner after a moment.
+    setTimeout(() => { if(live() && !speechSynthesis.speaking) setState(speechSynthesis.pending ? 'loading' : 'failed'); }, 2500);
+  };
+  const tryNext = () => {
+    if(!live()) return;
+    if(i >= sources.length){ speakFallback(); return; }
+    const src = sources[i++];
+    el.onplaying = () => { if(live()) setState('playing'); };
+    el.onended = () => { if(live()) setState('replay'); };
+    el.onerror = () => tryNext();
+    el.onstalled = null;
+    el.src = src;
+    const pr = el.play();
+    if(pr && pr.catch) pr.catch(err => {
+      if(!live()) return;
+      // NotAllowedError = autoplay policy: no point trying another source without a tap.
+      if(err && err.name === 'NotAllowedError') setState('failed'); else tryNext();
+    });
+  };
+  tryNext();
+}
+
+// Very forgiving word match for the microphone check: accents and punctuation ignored.
+const SP_NUMBERS = { cero:0, uno:1, una:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10,
+  once:11, doce:12, trece:13, catorce:14, quince:15, dieciseis:16, diecisiete:17, dieciocho:18, diecinueve:19, veinte:20, treinta:30 };
+function spNorm(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\u00f1\s]/g, ' ').split(/\s+/).filter(Boolean)
+    .map(w => w in SP_NUMBERS ? String(SP_NUMBERS[w]) : w);   // recognisers often return digits: "a las 7"
+}
+function spCompare(target, heard){
+  const want = spNorm(target);
+  const got = spNorm(heard);
+  const pool = got.slice();
+  const marks = want.map(w => {
+    const k = pool.indexOf(w);
+    if(k >= 0){ pool.splice(k, 1); return true; }
+    return false;
+  });
+  const hits = marks.filter(Boolean).length;
+  return { marks, score: want.length ? hits / want.length : 0, words: target.split(/\s+/) };
+}
+function spRecognizer(){
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+// Listens once in Spanish and calls onResult(transcript) or onError(message).
+function spListen(btn, onResult, onError){
+  const SR = spRecognizer();
+  if(!SR){ onError('This browser cannot listen. Try Safari or Chrome.'); return; }
+  spStop();
+  const rec = spRec = new SR();
+  rec.lang = 'es-ES';
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+  let got = false;
+  btn.classList.add('listening');
+  btn.textContent = '🎙️ Listening… speak now';
+  btn.setAttribute('aria-pressed', 'true');
+  const finish = () => { btn.classList.remove('listening'); btn.setAttribute('aria-pressed', 'false'); if(spRec === rec) spRec = null; };
+  rec.onresult = e => {
+    got = true;
+    const alts = Array.from(e.results[0]).map(a => a.transcript);
+    finish(); onResult(alts);
+  };
+  rec.onerror = e => {
+    finish();
+    const m = { 'not-allowed': 'Microphone blocked. Allow the mic in your browser settings and try again.',
+                'no-speech': 'I did not hear anything. Tap and speak straight away.',
+                'audio-capture': 'No microphone found.', 'network': 'Speech service unavailable right now.' };
+    onError(m[e.error] || 'Could not listen (' + e.error + '). Try again.');
+  };
+  rec.onend = () => { finish(); if(!got) onError(null); };
+  try{ rec.start(); }catch(err){ finish(); onError('Could not start the microphone.'); }
+}
+
+function renderSpanishPhrases(){
+  title.textContent = 'Español — Frases';
+  content.className = '';
+  if(!spTopic){ spRenderTopics(); return; }
+  if(spDone){ spRenderEnd(); return; }
+  spRenderCard();
+}
+
+function spRenderTopics(){
+  subtitle.textContent = '100 phrases in ten topics. Listen, read, then say each one out loud.';
+  const s = spState();
+  const heard = s.heard || {}, said = s.said || {};
+  const total = SPANISH_PHRASES.phrases.length;
+  const nHeard = Object.keys(heard).length;
+  const nSaid = Object.values(said).filter(v => v >= 0.8).length;
+  let h = '<div class="sp-wrap">';
+  if(s.last && s.last.topic){
+    const t = spTopics().find(t => t.key === s.last.topic);
+    const list = spTopicPhrases(s.last.topic);
+    const k = Math.max(0, list.findIndex(p => p.id === s.last.id));
+    if(t){
+      h += '<button class="sp-continue" id="spContinue">';
+      h += '<span style="font-size:30px">' + t.icon + '</span><span><span class="big">▶ Continue · ' + escapeHtml(t.title) + '</span><br>';
+      h += '<span class="small">Phrase ' + (k + 1) + ' of ' + list.length + ' · ' + escapeHtml(t.english) + '</span></span><span class="go">→</span></button>';
+    }
+  }
+  h += '<div><div class="sp-overall"><span>🎧 ' + nHeard + ' / ' + total + ' heard</span><span>🎤 ' + nSaid + ' said well</span></div>';
+  h += '<div class="sp-bar" style="margin-top:6px"><div style="width:' + Math.round(nHeard / total * 100) + '%"></div></div></div>';
+  h += '<div class="sp-topics">';
+  spTopics().forEach((t, i) => {
+    const list = spTopicPhrases(t.key);
+    const th = list.filter(p => heard[p.id]).length;
+    const ts = list.filter(p => (said[p.id] || 0) >= 0.8).length;
+    h += '<button class="sp-topic' + (th === list.length ? ' done' : '') + '" data-topic="' + t.key + '">';
+    h += '<span class="ic">' + t.icon + '</span>';
+    h += '<span class="n">' + (th === list.length ? '✓ ' : '') + 'TOPIC ' + (i + 1) + '</span>';
+    h += '<span class="t" lang="es">' + escapeHtml(t.title) + '</span>';
+    h += '<span class="e">' + escapeHtml(t.english) + '</span>';
+    h += '<span class="mini"><span class="sp-bar"><div style="width:' + Math.round(th / list.length * 100) + '%"></div></span>' + th + '/' + list.length + ' heard · ' + ts + ' said</span>';
+    h += '</button>';
+  });
+  h += '</div></div>';
+  content.innerHTML = h;
+  const open = (key, idx) => { spTopic = key; spIndex = idx; spDone = false; renderSpanishPhrases(); window.scrollTo({top:0, behavior:'smooth'}); };
+  content.querySelectorAll('.sp-topic').forEach(b => b.onclick = () => {
+    const key = b.dataset.topic;
+    const pos = (s.pos || {})[key] || 0;
+    open(key, pos < spTopicPhrases(key).length ? pos : 0);
+  });
+  const c = document.getElementById('spContinue');
+  if(c) c.onclick = () => {
+    const list = spTopicPhrases(s.last.topic);
+    open(s.last.topic, Math.max(0, list.findIndex(p => p.id === s.last.id)));
+  };
+}
+
+function spRenderCard(){
+  spStop();
+  const t = spTopics().find(t => t.key === spTopic);
+  const list = spTopicPhrases(spTopic);
+  if(spIndex < 0) spIndex = 0;
+  if(spIndex >= list.length) spIndex = list.length - 1;
+  const p = list[spIndex];
+  const n = spIndex + 1;
+  subtitle.textContent = t.english + ' · phrase ' + n + ' of ' + list.length;
+  spSave(s => { s.last = { topic:spTopic, id:p.id }; s.pos[spTopic] = spIndex; });
+  const st = spState();
+  const canMic = !!spRecognizer();
+
+  let h = '<div class="sp-wrap">';
+  h += '<div class="sp-top"><div class="sp-topic-name">' + t.icon + ' <span lang="es">' + escapeHtml(t.title) + '</span> <span>· ' + escapeHtml(t.english) + '</span></div>';
+  h += '<label class="sp-pill" style="cursor:pointer"><input type="checkbox" id="spListenFirst"' + (spListenFirst ? ' checked' : '') + ' style="margin:0 6px 0 0;vertical-align:-1px">👂 Listen first</label></div>';
+  h += '<div class="sp-dots" role="list" aria-label="Phrases in this topic">';
+  list.forEach((q, i) => {
+    const cls = (i === spIndex ? ' cur' : '') + ((st.said || {})[q.id] >= 0.8 ? ' said' : (st.heard || {})[q.id] ? ' heard' : '');
+    h += '<button class="sp-dot' + cls + '" data-i="' + i + '" role="listitem" aria-label="Phrase ' + (i + 1) + (i === spIndex ? ', current' : '') + '"' + (i === spIndex ? ' aria-current="true"' : '') + '></button>';
+  });
+  h += '</div>';
+
+  h += '<article class="sp-card" aria-live="polite">';
+  h += '<div class="sp-pos">' + n + ' of ' + list.length + '</div>';
+  h += '<p class="sp-es' + (spListenFirst ? ' hidden-text' : '') + '" lang="es" id="spEs">' + escapeHtml(p.spanish) + '</p>';
+  if(spListenFirst) h += '<button class="sp-reveal-es" id="spShowEs">👁 Show the Spanish</button>';
+  h += '<div class="sp-actions">';
+  h += '<button class="sp-play" id="spPlay" aria-label="Play Spanish audio">▶ Play Spanish</button>';
+  h += '<button class="sp-toggle" id="spToggle" aria-expanded="false" aria-controls="spEn">👀 Show English</button>';
+  h += '</div>';
+  h += '<p class="sp-en" lang="en" id="spEn" hidden>' + escapeHtml(p.english) + '</p>';
+  h += '<div class="sp-status" id="spStatus" role="status"></div>';
+
+  h += '<div class="sp-turn"><h4>🗣️ Your turn</h4>';
+  h += '<p>Say it out loud' + (canMic ? ', then let the mic check you.' : '. Copy the rhythm of the recording.') + '</p>';
+  if(canMic) h += '<button class="sp-mic" id="spMic" aria-pressed="false">🎤 Check my Spanish</button>';
+  const best = (st.said || {})[p.id];
+  h += '<div id="spResult">' + (best >= 0.8 ? '<div class="sp-result good">✅ You have already said this one well (' + Math.round(best * 100) + '% match). Say it again for practice!</div>' : '') + '</div>';
+  h += '</div>';
+
+  h += '<div class="sp-nav"><button id="spPrev"' + (spIndex === 0 ? ' disabled' : '') + '>← Previous</button>';
+  h += '<button id="spNext" class="primary">' + (n === list.length ? 'Finish set ✓' : 'Next →') + '</button></div>';
+  h += '</article>';
+  h += '<div class="sp-kbd">Keyboard: ← → to move between phrases</div>';
+  h += '<div style="text-align:center"><button class="sp-btn ghost" id="spBack" style="display:inline-flex">☰ All topics</button></div>';
+  h += '</div>';
+  content.innerHTML = h;
+
+  const playBtn = document.getElementById('spPlay');
+  const status = document.getElementById('spStatus');
+  const setState = kind => {
+    playBtn.className = 'sp-play' + (kind === 'playing' ? ' playing' : kind === 'loading' ? ' loading' : kind === 'failed' ? ' failed' : '');
+    playBtn.textContent = kind === 'loading' ? '… Loading' : kind === 'playing' ? '🔊 Playing' : kind === 'failed' ? '⚠️ Audio failed' : '🔁 Play again';
+    if(kind === 'playing'){
+      status.innerHTML = '';
+      spSave(s => { s.heard[p.id] = 1; });
+      document.querySelector('.sp-dot.cur').classList.add('heard');
+    }
+    if(kind === 'failed'){
+      status.innerHTML = '<span>The audio did not load. You can still read both texts.</span><button id="spRetry">↻ Try again</button>';
+      document.getElementById('spRetry').onclick = () => spPlay(p, setState);
+    }
+  };
+  playBtn.onclick = () => spPlay(p, setState);
+
+  const toggle = document.getElementById('spToggle');
+  const en = document.getElementById('spEn');
+  toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    en.hidden = !open;
+    toggle.textContent = open ? '🙈 Hide English' : '👀 Show English';
+  };
+  const showEs = document.getElementById('spShowEs');
+  if(showEs) showEs.onclick = () => { document.getElementById('spEs').classList.remove('hidden-text'); showEs.remove(); };
+  document.getElementById('spListenFirst').onchange = e => { spListenFirst = e.target.checked; spRenderCard(); };
+
+  const mic = document.getElementById('spMic');
+  if(mic) mic.onclick = () => {
+    const out = document.getElementById('spResult');
+    out.innerHTML = '';
+    spListen(mic, alts => {
+      mic.textContent = '🎤 Try again';
+      let bestR = null;
+      alts.forEach(a => { const r = spCompare(p.spanish, a); if(!bestR || r.score > bestR.score) bestR = Object.assign(r, { heard:a }); });
+      const pct = Math.round(bestR.score * 100);
+      const cls = bestR.score >= 0.8 ? 'good' : bestR.score >= 0.5 ? 'ok' : 'bad';
+      const head = bestR.score >= 0.8 ? '✅ ¡Muy bien! ' + pct + '% match' : bestR.score >= 0.5 ? '👍 Nearly — ' + pct + '% match. Listen again and try once more.' : '🔁 ' + pct + '% match. Play it again and copy the sounds.';
+      let r = '<div class="sp-result ' + cls + '"><b>' + head + '</b><div style="margin-top:6px" lang="es">';
+      r += bestR.words.map((w, i) => '<span class="w ' + (bestR.marks[i] ? 'hit' : 'miss') + '">' + escapeHtml(w) + '</span>').join(' ');
+      r += '</div><span class="heard" lang="es">I heard: “' + escapeHtml(bestR.heard) + '”</span></div>';
+      out.innerHTML = r;
+      spSave(s => { s.said[p.id] = Math.max(s.said[p.id] || 0, bestR.score); });
+      if(bestR.score >= 0.8){ const d = document.querySelector('.sp-dot.cur'); d.classList.add('said'); }
+    }, msg => {
+      mic.textContent = '🎤 Check my Spanish';
+      if(msg) out.innerHTML = '<div class="sp-result bad">' + escapeHtml(msg) + '</div>';
+    });
+  };
+
+  const go = i => { spIndex = i; spRenderCard(); window.scrollTo({top:0, behavior:'smooth'}); };
+  document.getElementById('spPrev').onclick = () => { if(spIndex > 0) go(spIndex - 1); };
+  document.getElementById('spNext').onclick = () => {
+    if(spIndex + 1 < list.length) go(spIndex + 1);
+    else { spDone = true; spSave(s => { s.pos[spTopic] = 0; }); renderSpanishPhrases(); window.scrollTo({top:0, behavior:'smooth'}); }
+  };
+  content.querySelectorAll('.sp-dot').forEach(d => d.onclick = () => go(+d.dataset.i));
+  document.getElementById('spBack').onclick = () => { spTopic = null; renderSpanishPhrases(); };
+}
+
+function spRenderEnd(){
+  spStop();
+  const t = spTopics().find(t => t.key === spTopic);
+  const list = spTopicPhrases(spTopic);
+  const st = spState();
+  const th = list.filter(p => (st.heard || {})[p.id]).length;
+  const ts = list.filter(p => ((st.said || {})[p.id] || 0) >= 0.8).length;
+  const ti = spTopics().indexOf(t);
+  const next = spTopics()[ti + 1];
+  subtitle.textContent = t.english + ' · set complete';
+  let h = '<div class="sp-wrap"><article class="sp-card sp-end">';
+  h += '<div class="trophy">' + (ts === list.length ? '🏆' : '🎉') + '</div>';
+  h += '<h3 lang="es">¡Muy bien!</h3>';
+  h += '<div>You finished <b lang="es">' + escapeHtml(t.title) + '</b> · ' + escapeHtml(t.english) + '</div>';
+  h += '<div class="stats"><span class="sp-pill">🎧 ' + th + '/' + list.length + ' heard</span><span class="sp-pill">🎤 ' + ts + '/' + list.length + ' said well</span></div>';
+  h += '<div class="sp-oral"><h4>🗣️ Oral challenge · Say your own sentence</h4><p>' + t.oralPrompt + '</p>';
+  if(spRecognizer()) h += '<button class="sp-mic" id="spOralMic" aria-pressed="false">🎤 Say your new sentence</button><div id="spOralOut"></div>';
+  h += '</div>';
+  h += '<div class="sp-actions"><button class="sp-btn" id="spAgain">🔁 Practise again</button>';
+  if(next) h += '<button class="sp-btn" id="spNextTopic">' + next.icon + ' Next topic →</button>';
+  h += '<button class="sp-btn ghost' + (next ? ' full' : '') + '" id="spTopics">☰ Back to topics</button></div>';
+  h += '</article></div>';
+  content.innerHTML = h;
+  document.getElementById('spAgain').onclick = () => { spDone = false; spIndex = 0; renderSpanishPhrases(); };
+  document.getElementById('spTopics').onclick = () => { spTopic = null; spDone = false; renderSpanishPhrases(); };
+  const nt = document.getElementById('spNextTopic');
+  if(nt) nt.onclick = () => { spTopic = next.key; spIndex = 0; spDone = false; renderSpanishPhrases(); window.scrollTo({top:0, behavior:'smooth'}); };
+  const om = document.getElementById('spOralMic');
+  if(om) om.onclick = () => {
+    const out = document.getElementById('spOralOut');
+    out.innerHTML = '';
+    spListen(om, alts => {
+      om.textContent = '🎤 Say another one';
+      out.innerHTML = '<div class="sp-result good" style="margin-top:8px">🗣️ I heard: <b lang="es">“' + escapeHtml(alts[0]) + '”</b><span class="heard">Does it say what you meant? Try changing another detail.</span></div>';
+    }, msg => {
+      om.textContent = '🎤 Say your new sentence';
+      if(msg) out.innerHTML = '<div class="sp-result bad" style="margin-top:8px">' + escapeHtml(msg) + '</div>';
+    });
+  };
+}
+
+document.addEventListener('keydown', e => {
+  if(active !== 'Spanish' || activeView !== 'spanish-phrases' || !spTopic || spDone) return;
+  if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(e.key === 'ArrowRight'){ const b = document.getElementById('spNext'); if(b){ e.preventDefault(); b.click(); } }
+  else if(e.key === 'ArrowLeft'){ const b = document.getElementById('spPrev'); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
+});
+
 function renderSpanishVerbs(){
   title.textContent = 'Español — 50 Verbos';
   subtitle.textContent = 'La tarjeta muestra el presente por defecto.';
@@ -2376,6 +2853,7 @@ class Handler(BaseHTTPRequestHandler):
                 .replace("__IRISH_WOTD__", json.dumps(_wotd_payload(), ensure_ascii=False))
                 .replace("__VERBS__", json.dumps(VERBS, ensure_ascii=False))
                 .replace("__SPANISH_VERBS__", json.dumps(SPANISH_VERBS, ensure_ascii=False))
+                .replace("__SPANISH_PHRASES__", json.dumps(_spanish_phrases_payload(), ensure_ascii=False))
               .replace("__BIOLOGY_MICRO_IMAGES__", json.dumps(BIOLOGY_MICRO_IMAGES, ensure_ascii=False))
               .replace("__PAST_PAPERS__", json.dumps(PAST_PAPERS, ensure_ascii=False))
             )
