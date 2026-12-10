@@ -1,0 +1,878 @@
+{
+ "topics": [
+  {
+   "key": "introducing-myself",
+   "title": "Presentarme",
+   "english": "Introducing myself",
+   "icon": "👋",
+   "oralPrompt": "Swap one detail: change the age, the city or the country. Example: change <i>Vivo en Dublín</i> to <i>Vivo en Cork</i>, then say the new sentence aloud."
+  },
+  {
+   "key": "daily-routine",
+   "title": "Mi rutina diaria",
+   "english": "My daily routine",
+   "icon": "⏰",
+   "oralPrompt": "Change one time or one place. Example: change <i>Me levanto a las siete</i> to <i>Me levanto a las ocho</i>, then say it aloud."
+  },
+  {
+   "key": "beau-and-daisy",
+   "title": "Beau y Daisy",
+   "english": "Beau and Daisy",
+   "icon": "🐶",
+   "oralPrompt": "Swap the animal or the place. Example: change <i>Daisy duerme en el sofá</i> to <i>Beau duerme en la cocina</i>, then say it aloud."
+  },
+  {
+   "key": "gaming-films-music",
+   "title": "Videojuegos, cine y música",
+   "english": "Gaming, films and music",
+   "icon": "🎮",
+   "oralPrompt": "Change the game, the actor or the singer. Example: change <i>Escucho a Kendrick Lamar cuando dibujo</i> to <i>Escucho a Drake cuando estudio</i>, then say it aloud."
+  },
+  {
+   "key": "drawing-engineering",
+   "title": "Dibujo e ingeniería",
+   "english": "Drawing and engineering",
+   "icon": "✏️",
+   "oralPrompt": "Change what you are drawing or fixing. Example: change <i>Estoy dibujando un coche</i> to <i>Estoy dibujando una moto</i>, then say it aloud."
+  },
+  {
+   "key": "school-learning",
+   "title": "El instituto y los estudios",
+   "english": "School and learning",
+   "icon": "🏫",
+   "oralPrompt": "Change the subject or the day. Example: change <i>Mañana tengo un examen</i> to <i>El viernes tengo un examen de matemáticas</i>, then say it aloud."
+  },
+  {
+   "key": "getting-around-food",
+   "title": "Por la ciudad y en el bar",
+   "english": "Getting around and ordering food",
+   "icon": "🚌",
+   "oralPrompt": "Order something different or change the direction. Example: change <i>Quisiera un bocadillo de queso</i> to <i>Quisiera un bocadillo de jamón</i>, then say it aloud."
+  },
+  {
+   "key": "what-happened",
+   "title": "Lo que pasó",
+   "english": "Talking about what happened",
+   "icon": "📅",
+   "oralPrompt": "Change one detail of the story. Example: change <i>Anoche vi una película con mi familia</i> to <i>Anoche jugué en línea con mis amigos</i>, then say it aloud."
+  },
+  {
+   "key": "making-plans",
+   "title": "Hacer planes",
+   "english": "Making plans",
+   "icon": "🗓️",
+   "oralPrompt": "Change the time or the activity. Example: change <i>Podemos quedar a las seis</i> to <i>Podemos quedar a las ocho en el parque</i>, then say it aloud."
+  },
+  {
+   "key": "opinions-reasons",
+   "title": "Opiniones y razones",
+   "english": "Giving opinions and reasons",
+   "icon": "💬",
+   "oralPrompt": "Give your own opinion. Example: change <i>Prefiero dibujar a mano</i> to <i>Prefiero dibujar en la tableta porque es más rápido</i>, then say it aloud."
+  }
+ ],
+ "phrases": [
+  {
+   "id": "es-001",
+   "topic": "introducing-myself",
+   "order": 1,
+   "spanish": "Hola, ¿qué tal?",
+   "english": "Hi, how are you?",
+   "audioUrl": "spanish/audio/es-001.mp3"
+  },
+  {
+   "id": "es-002",
+   "topic": "introducing-myself",
+   "order": 2,
+   "spanish": "Me llamo…",
+   "english": "My name is…",
+   "audioUrl": "spanish/audio/es-002.mp3",
+   "narration": "Me llamo... <break time=\"1.2s\" />"
+  },
+  {
+   "id": "es-003",
+   "topic": "introducing-myself",
+   "order": 3,
+   "spanish": "Tengo diecisiete años.",
+   "english": "I’m seventeen years old.",
+   "audioUrl": "spanish/audio/es-003.mp3"
+  },
+  {
+   "id": "es-004",
+   "topic": "introducing-myself",
+   "order": 4,
+   "spanish": "Vivo en Dublín.",
+   "english": "I live in Dublin.",
+   "audioUrl": "spanish/audio/es-004.mp3"
+  },
+  {
+   "id": "es-005",
+   "topic": "introducing-myself",
+   "order": 5,
+   "spanish": "Soy de Irlanda.",
+   "english": "I’m from Ireland.",
+   "audioUrl": "spanish/audio/es-005.mp3"
+  },
+  {
+   "id": "es-006",
+   "topic": "introducing-myself",
+   "order": 6,
+   "spanish": "Tengo una hermana mayor.",
+   "english": "I have an older sister.",
+   "audioUrl": "spanish/audio/es-006.mp3"
+  },
+  {
+   "id": "es-007",
+   "topic": "introducing-myself",
+   "order": 7,
+   "spanish": "Hablo inglés y un poco de español.",
+   "english": "I speak English and a little Spanish.",
+   "audioUrl": "spanish/audio/es-007.mp3"
+  },
+  {
+   "id": "es-008",
+   "topic": "introducing-myself",
+   "order": 8,
+   "spanish": "Estoy aprendiendo español.",
+   "english": "I’m learning Spanish.",
+   "audioUrl": "spanish/audio/es-008.mp3"
+  },
+  {
+   "id": "es-009",
+   "topic": "introducing-myself",
+   "order": 9,
+   "spanish": "¿Puedes repetirlo, por favor?",
+   "english": "Can you repeat that, please?",
+   "audioUrl": "spanish/audio/es-009.mp3"
+  },
+  {
+   "id": "es-010",
+   "topic": "introducing-myself",
+   "order": 10,
+   "spanish": "¿Qué significa esta palabra?",
+   "english": "What does this word mean?",
+   "audioUrl": "spanish/audio/es-010.mp3"
+  },
+  {
+   "id": "es-011",
+   "topic": "daily-routine",
+   "order": 1,
+   "spanish": "Me levanto a las siete.",
+   "english": "I get up at seven.",
+   "audioUrl": "spanish/audio/es-011.mp3"
+  },
+  {
+   "id": "es-012",
+   "topic": "daily-routine",
+   "order": 2,
+   "spanish": "Desayuno en casa.",
+   "english": "I have breakfast at home.",
+   "audioUrl": "spanish/audio/es-012.mp3"
+  },
+  {
+   "id": "es-013",
+   "topic": "daily-routine",
+   "order": 3,
+   "spanish": "Antes de salir, preparo mi mochila.",
+   "english": "Before I leave, I pack my bag.",
+   "audioUrl": "spanish/audio/es-013.mp3"
+  },
+  {
+   "id": "es-014",
+   "topic": "daily-routine",
+   "order": 4,
+   "spanish": "Voy al instituto.",
+   "english": "I go to secondary school.",
+   "audioUrl": "spanish/audio/es-014.mp3"
+  },
+  {
+   "id": "es-015",
+   "topic": "daily-routine",
+   "order": 5,
+   "spanish": "Las clases empiezan a las nueve.",
+   "english": "Classes start at nine.",
+   "audioUrl": "spanish/audio/es-015.mp3"
+  },
+  {
+   "id": "es-016",
+   "topic": "daily-routine",
+   "order": 6,
+   "spanish": "Como con mis amigos.",
+   "english": "I eat with my friends.",
+   "audioUrl": "spanish/audio/es-016.mp3"
+  },
+  {
+   "id": "es-017",
+   "topic": "daily-routine",
+   "order": 7,
+   "spanish": "Vuelvo a casa por la tarde.",
+   "english": "I come home in the afternoon.",
+   "audioUrl": "spanish/audio/es-017.mp3"
+  },
+  {
+   "id": "es-018",
+   "topic": "daily-routine",
+   "order": 8,
+   "spanish": "Hago los deberes después de cenar.",
+   "english": "I do my homework after dinner.",
+   "audioUrl": "spanish/audio/es-018.mp3"
+  },
+  {
+   "id": "es-019",
+   "topic": "daily-routine",
+   "order": 9,
+   "spanish": "A veces estudio en mi habitación.",
+   "english": "Sometimes I study in my room.",
+   "audioUrl": "spanish/audio/es-019.mp3"
+  },
+  {
+   "id": "es-020",
+   "topic": "daily-routine",
+   "order": 10,
+   "spanish": "Los fines de semana me levanto más tarde.",
+   "english": "At weekends I get up later.",
+   "audioUrl": "spanish/audio/es-020.mp3"
+  },
+  {
+   "id": "es-021",
+   "topic": "beau-and-daisy",
+   "order": 1,
+   "spanish": "Mi perro se llama Beau.",
+   "english": "My dog’s name is Beau.",
+   "audioUrl": "spanish/audio/es-021.mp3"
+  },
+  {
+   "id": "es-022",
+   "topic": "beau-and-daisy",
+   "order": 2,
+   "spanish": "Mi gata se llama Daisy.",
+   "english": "My cat’s name is Daisy.",
+   "audioUrl": "spanish/audio/es-022.mp3"
+  },
+  {
+   "id": "es-023",
+   "topic": "beau-and-daisy",
+   "order": 3,
+   "spanish": "Saco a Beau a pasear.",
+   "english": "I take Beau for a walk.",
+   "audioUrl": "spanish/audio/es-023.mp3"
+  },
+  {
+   "id": "es-024",
+   "topic": "beau-and-daisy",
+   "order": 4,
+   "spanish": "Beau quiere ir al parque.",
+   "english": "Beau wants to go to the park.",
+   "audioUrl": "spanish/audio/es-024.mp3"
+  },
+  {
+   "id": "es-025",
+   "topic": "beau-and-daisy",
+   "order": 5,
+   "spanish": "Daisy duerme en el sofá.",
+   "english": "Daisy sleeps on the sofa.",
+   "audioUrl": "spanish/audio/es-025.mp3"
+  },
+  {
+   "id": "es-026",
+   "topic": "beau-and-daisy",
+   "order": 6,
+   "spanish": "¿Dónde está la correa?",
+   "english": "Where’s the lead?",
+   "audioUrl": "spanish/audio/es-026.mp3"
+  },
+  {
+   "id": "es-027",
+   "topic": "beau-and-daisy",
+   "order": 7,
+   "spanish": "La correa está al lado de la puerta.",
+   "english": "The lead is beside the door.",
+   "audioUrl": "spanish/audio/es-027.mp3"
+  },
+  {
+   "id": "es-028",
+   "topic": "beau-and-daisy",
+   "order": 8,
+   "spanish": "Beau tiene sed después del paseo.",
+   "english": "Beau is thirsty after the walk.",
+   "audioUrl": "spanish/audio/es-028.mp3"
+  },
+  {
+   "id": "es-029",
+   "topic": "beau-and-daisy",
+   "order": 9,
+   "spanish": "Le doy agua a Beau.",
+   "english": "I give Beau some water.",
+   "audioUrl": "spanish/audio/es-029.mp3"
+  },
+  {
+   "id": "es-030",
+   "topic": "beau-and-daisy",
+   "order": 10,
+   "spanish": "A Daisy le gusta sentarse al sol.",
+   "english": "Daisy likes sitting in the sun.",
+   "audioUrl": "spanish/audio/es-030.mp3"
+  },
+  {
+   "id": "es-031",
+   "topic": "gaming-films-music",
+   "order": 1,
+   "spanish": "Me gustan los videojuegos.",
+   "english": "I like video games.",
+   "audioUrl": "spanish/audio/es-031.mp3"
+  },
+  {
+   "id": "es-032",
+   "topic": "gaming-films-music",
+   "order": 2,
+   "spanish": "A veces juego en línea con mis amigos.",
+   "english": "Sometimes I play online with my friends.",
+   "audioUrl": "spanish/audio/es-032.mp3"
+  },
+  {
+   "id": "es-033",
+   "topic": "gaming-films-music",
+   "order": 3,
+   "spanish": "Tengo ganas de jugar a GTA 6.",
+   "english": "I’m looking forward to playing GTA 6.",
+   "audioUrl": "spanish/audio/es-033.mp3",
+   "narration": "Tengo ganas de jugar a GTA seis."
+  },
+  {
+   "id": "es-034",
+   "topic": "gaming-films-music",
+   "order": 4,
+   "spanish": "En este juego puedes explorar la ciudad.",
+   "english": "In this game you can explore the city.",
+   "audioUrl": "spanish/audio/es-034.mp3"
+  },
+  {
+   "id": "es-035",
+   "topic": "gaming-films-music",
+   "order": 5,
+   "spanish": "La primera misión es fácil.",
+   "english": "The first mission is easy.",
+   "audioUrl": "spanish/audio/es-035.mp3"
+  },
+  {
+   "id": "es-036",
+   "topic": "gaming-films-music",
+   "order": 6,
+   "spanish": "Me gustan las películas de suspense.",
+   "english": "I like thrillers.",
+   "audioUrl": "spanish/audio/es-036.mp3"
+  },
+  {
+   "id": "es-037",
+   "topic": "gaming-films-music",
+   "order": 7,
+   "spanish": "Jake Gyllenhaal es uno de mis actores favoritos.",
+   "english": "Jake Gyllenhaal is one of my favourite actors.",
+   "audioUrl": "spanish/audio/es-037.mp3"
+  },
+  {
+   "id": "es-038",
+   "topic": "gaming-films-music",
+   "order": 8,
+   "spanish": "El final de la película me sorprendió.",
+   "english": "The ending of the film surprised me.",
+   "audioUrl": "spanish/audio/es-038.mp3"
+  },
+  {
+   "id": "es-039",
+   "topic": "gaming-films-music",
+   "order": 9,
+   "spanish": "Escucho a Kendrick Lamar cuando dibujo.",
+   "english": "I listen to Kendrick Lamar when I draw.",
+   "audioUrl": "spanish/audio/es-039.mp3"
+  },
+  {
+   "id": "es-040",
+   "topic": "gaming-films-music",
+   "order": 10,
+   "spanish": "¿Cuál es tu canción favorita?",
+   "english": "What’s your favourite song?",
+   "audioUrl": "spanish/audio/es-040.mp3"
+  },
+  {
+   "id": "es-041",
+   "topic": "drawing-engineering",
+   "order": 1,
+   "spanish": "Me gusta dibujar a lápiz.",
+   "english": "I like drawing in pencil.",
+   "audioUrl": "spanish/audio/es-041.mp3"
+  },
+  {
+   "id": "es-042",
+   "topic": "drawing-engineering",
+   "order": 2,
+   "spanish": "Llevo un cuaderno en la mochila.",
+   "english": "I carry a notebook in my bag.",
+   "audioUrl": "spanish/audio/es-042.mp3"
+  },
+  {
+   "id": "es-043",
+   "topic": "drawing-engineering",
+   "order": 3,
+   "spanish": "Estoy dibujando un coche.",
+   "english": "I’m drawing a car.",
+   "audioUrl": "spanish/audio/es-043.mp3"
+  },
+  {
+   "id": "es-044",
+   "topic": "drawing-engineering",
+   "order": 4,
+   "spanish": "Primero hago un boceto.",
+   "english": "First I make a sketch.",
+   "audioUrl": "spanish/audio/es-044.mp3"
+  },
+  {
+   "id": "es-045",
+   "topic": "drawing-engineering",
+   "order": 5,
+   "spanish": "Después añado los detalles.",
+   "english": "Then I add the details.",
+   "audioUrl": "spanish/audio/es-045.mp3"
+  },
+  {
+   "id": "es-046",
+   "topic": "drawing-engineering",
+   "order": 6,
+   "spanish": "Esta pieza es demasiado grande.",
+   "english": "This part is too big.",
+   "audioUrl": "spanish/audio/es-046.mp3"
+  },
+  {
+   "id": "es-047",
+   "topic": "drawing-engineering",
+   "order": 7,
+   "spanish": "Necesito medirla otra vez.",
+   "english": "I need to measure it again.",
+   "audioUrl": "spanish/audio/es-047.mp3"
+  },
+  {
+   "id": "es-048",
+   "topic": "drawing-engineering",
+   "order": 8,
+   "spanish": "Quiero saber cómo funciona el motor.",
+   "english": "I want to know how the engine works.",
+   "audioUrl": "spanish/audio/es-048.mp3"
+  },
+  {
+   "id": "es-049",
+   "topic": "drawing-engineering",
+   "order": 9,
+   "spanish": "Me gusta arreglar cosas.",
+   "english": "I like fixing things.",
+   "audioUrl": "spanish/audio/es-049.mp3"
+  },
+  {
+   "id": "es-050",
+   "topic": "drawing-engineering",
+   "order": 10,
+   "spanish": "Me gustaría estudiar ingeniería mecánica.",
+   "english": "I’d like to study mechanical engineering.",
+   "audioUrl": "spanish/audio/es-050.mp3"
+  },
+  {
+   "id": "es-051",
+   "topic": "school-learning",
+   "order": 1,
+   "spanish": "Mi asignatura favorita es dibujo técnico.",
+   "english": "My favourite subject is technical drawing.",
+   "audioUrl": "spanish/audio/es-051.mp3"
+  },
+  {
+   "id": "es-052",
+   "topic": "school-learning",
+   "order": 2,
+   "spanish": "Las matemáticas me parecen difíciles a veces.",
+   "english": "I sometimes find maths difficult.",
+   "audioUrl": "spanish/audio/es-052.mp3"
+  },
+  {
+   "id": "es-053",
+   "topic": "school-learning",
+   "order": 3,
+   "spanish": "Mañana tengo un examen.",
+   "english": "I have an exam tomorrow.",
+   "audioUrl": "spanish/audio/es-053.mp3"
+  },
+  {
+   "id": "es-054",
+   "topic": "school-learning",
+   "order": 4,
+   "spanish": "Tengo que repasar esta tarde.",
+   "english": "I have to revise this afternoon.",
+   "audioUrl": "spanish/audio/es-054.mp3"
+  },
+  {
+   "id": "es-055",
+   "topic": "school-learning",
+   "order": 5,
+   "spanish": "No entiendo esta pregunta.",
+   "english": "I don’t understand this question.",
+   "audioUrl": "spanish/audio/es-055.mp3"
+  },
+  {
+   "id": "es-056",
+   "topic": "school-learning",
+   "order": 6,
+   "spanish": "¿Me puedes ayudar?",
+   "english": "Can you help me?",
+   "audioUrl": "spanish/audio/es-056.mp3"
+  },
+  {
+   "id": "es-057",
+   "topic": "school-learning",
+   "order": 7,
+   "spanish": "Ahora lo entiendo mejor.",
+   "english": "I understand it better now.",
+   "audioUrl": "spanish/audio/es-057.mp3"
+  },
+  {
+   "id": "es-058",
+   "topic": "school-learning",
+   "order": 8,
+   "spanish": "Practico español diez minutos al día.",
+   "english": "I practise Spanish for ten minutes a day.",
+   "audioUrl": "spanish/audio/es-058.mp3"
+  },
+  {
+   "id": "es-059",
+   "topic": "school-learning",
+   "order": 9,
+   "spanish": "Es más fácil si hablas despacio.",
+   "english": "It’s easier if you speak slowly.",
+   "audioUrl": "spanish/audio/es-059.mp3"
+  },
+  {
+   "id": "es-060",
+   "topic": "school-learning",
+   "order": 10,
+   "spanish": "Me pongo nervioso cuando hablo español.",
+   "english": "I get nervous when I speak Spanish.",
+   "audioUrl": "spanish/audio/es-060.mp3"
+  },
+  {
+   "id": "es-061",
+   "topic": "getting-around-food",
+   "order": 1,
+   "spanish": "¿Dónde está la parada del autobús?",
+   "english": "Where’s the bus stop?",
+   "audioUrl": "spanish/audio/es-061.mp3"
+  },
+  {
+   "id": "es-062",
+   "topic": "getting-around-food",
+   "order": 2,
+   "spanish": "Está enfrente del parque.",
+   "english": "It’s opposite the park.",
+   "audioUrl": "spanish/audio/es-062.mp3"
+  },
+  {
+   "id": "es-063",
+   "topic": "getting-around-food",
+   "order": 3,
+   "spanish": "Sigue todo recto.",
+   "english": "Go straight ahead.",
+   "audioUrl": "spanish/audio/es-063.mp3"
+  },
+  {
+   "id": "es-064",
+   "topic": "getting-around-food",
+   "order": 4,
+   "spanish": "Gira a la izquierda en la esquina.",
+   "english": "Turn left at the corner.",
+   "audioUrl": "spanish/audio/es-064.mp3"
+  },
+  {
+   "id": "es-065",
+   "topic": "getting-around-food",
+   "order": 5,
+   "spanish": "¿Se puede ir a pie?",
+   "english": "Can you walk there?",
+   "audioUrl": "spanish/audio/es-065.mp3"
+  },
+  {
+   "id": "es-066",
+   "topic": "getting-around-food",
+   "order": 6,
+   "spanish": "Se tarda diez minutos en llegar.",
+   "english": "It takes ten minutes to get there.",
+   "audioUrl": "spanish/audio/es-066.mp3"
+  },
+  {
+   "id": "es-067",
+   "topic": "getting-around-food",
+   "order": 7,
+   "spanish": "Quisiera un bocadillo de queso.",
+   "english": "I’d like a cheese sandwich.",
+   "audioUrl": "spanish/audio/es-067.mp3"
+  },
+  {
+   "id": "es-068",
+   "topic": "getting-around-food",
+   "order": 8,
+   "spanish": "Para mí, un vaso de agua, por favor.",
+   "english": "A glass of water for me, please.",
+   "audioUrl": "spanish/audio/es-068.mp3"
+  },
+  {
+   "id": "es-069",
+   "topic": "getting-around-food",
+   "order": 9,
+   "spanish": "¿Cuánto cuesta?",
+   "english": "How much does it cost?",
+   "audioUrl": "spanish/audio/es-069.mp3"
+  },
+  {
+   "id": "es-070",
+   "topic": "getting-around-food",
+   "order": 10,
+   "spanish": "¿Puedo pagar con tarjeta?",
+   "english": "Can I pay by card?",
+   "audioUrl": "spanish/audio/es-070.mp3"
+  },
+  {
+   "id": "es-071",
+   "topic": "what-happened",
+   "order": 1,
+   "spanish": "Ayer terminé los deberes temprano.",
+   "english": "Yesterday I finished my homework early.",
+   "audioUrl": "spanish/audio/es-071.mp3"
+  },
+  {
+   "id": "es-072",
+   "topic": "what-happened",
+   "order": 2,
+   "spanish": "Anoche vi una película con mi familia.",
+   "english": "Last night I watched a film with my family.",
+   "audioUrl": "spanish/audio/es-072.mp3"
+  },
+  {
+   "id": "es-073",
+   "topic": "what-happened",
+   "order": 3,
+   "spanish": "El sábado salí con mis amigos.",
+   "english": "On Saturday I went out with my friends.",
+   "audioUrl": "spanish/audio/es-073.mp3"
+  },
+  {
+   "id": "es-074",
+   "topic": "what-happened",
+   "order": 4,
+   "spanish": "El domingo llevé a Beau al parque.",
+   "english": "On Sunday I took Beau to the park.",
+   "audioUrl": "spanish/audio/es-074.mp3"
+  },
+  {
+   "id": "es-075",
+   "topic": "what-happened",
+   "order": 5,
+   "spanish": "Hacía frío y llovía.",
+   "english": "It was cold and raining.",
+   "audioUrl": "spanish/audio/es-075.mp3"
+  },
+  {
+   "id": "es-076",
+   "topic": "what-happened",
+   "order": 6,
+   "spanish": "Cuando llegamos a casa, Daisy estaba en el sofá.",
+   "english": "When we got home, Daisy was on the sofa.",
+   "audioUrl": "spanish/audio/es-076.mp3"
+  },
+  {
+   "id": "es-077",
+   "topic": "what-happened",
+   "order": 7,
+   "spanish": "Esta mañana perdí el autobús.",
+   "english": "This morning I missed the bus.",
+   "audioUrl": "spanish/audio/es-077.mp3"
+  },
+  {
+   "id": "es-078",
+   "topic": "what-happened",
+   "order": 8,
+   "spanish": "Por eso llegué tarde a clase.",
+   "english": "That’s why I arrived late for class.",
+   "audioUrl": "spanish/audio/es-078.mp3"
+  },
+  {
+   "id": "es-079",
+   "topic": "what-happened",
+   "order": 9,
+   "spanish": "La semana pasada hice un dibujo para un amigo.",
+   "english": "Last week I did a drawing for a friend.",
+   "audioUrl": "spanish/audio/es-079.mp3"
+  },
+  {
+   "id": "es-080",
+   "topic": "what-happened",
+   "order": 10,
+   "spanish": "Me lo pasé muy bien.",
+   "english": "I had a great time.",
+   "audioUrl": "spanish/audio/es-080.mp3"
+  },
+  {
+   "id": "es-081",
+   "topic": "making-plans",
+   "order": 1,
+   "spanish": "Esta tarde voy a estudiar español.",
+   "english": "This afternoon I’m going to study Spanish.",
+   "audioUrl": "spanish/audio/es-081.mp3"
+  },
+  {
+   "id": "es-082",
+   "topic": "making-plans",
+   "order": 2,
+   "spanish": "Mañana voy a salir con mis amigos.",
+   "english": "Tomorrow I’m going to go out with my friends.",
+   "audioUrl": "spanish/audio/es-082.mp3"
+  },
+  {
+   "id": "es-083",
+   "topic": "making-plans",
+   "order": 3,
+   "spanish": "¿Quieres venir al cine?",
+   "english": "Do you want to come to the cinema?",
+   "audioUrl": "spanish/audio/es-083.mp3"
+  },
+  {
+   "id": "es-084",
+   "topic": "making-plans",
+   "order": 4,
+   "spanish": "¿A qué hora quedamos?",
+   "english": "What time shall we meet?",
+   "audioUrl": "spanish/audio/es-084.mp3"
+  },
+  {
+   "id": "es-085",
+   "topic": "making-plans",
+   "order": 5,
+   "spanish": "Podemos quedar a las seis.",
+   "english": "We can meet at six.",
+   "audioUrl": "spanish/audio/es-085.mp3"
+  },
+  {
+   "id": "es-086",
+   "topic": "making-plans",
+   "order": 6,
+   "spanish": "Si llueve, podemos ver una película en casa.",
+   "english": "If it rains, we can watch a film at home.",
+   "audioUrl": "spanish/audio/es-086.mp3"
+  },
+  {
+   "id": "es-087",
+   "topic": "making-plans",
+   "order": 7,
+   "spanish": "Este verano quiero visitar España.",
+   "english": "This summer I want to visit Spain.",
+   "audioUrl": "spanish/audio/es-087.mp3"
+  },
+  {
+   "id": "es-088",
+   "topic": "making-plans",
+   "order": 8,
+   "spanish": "Espero poder practicar mi español allí.",
+   "english": "I hope I can practise my Spanish there.",
+   "audioUrl": "spanish/audio/es-088.mp3"
+  },
+  {
+   "id": "es-089",
+   "topic": "making-plans",
+   "order": 9,
+   "spanish": "El año que viene quiero ir a la universidad.",
+   "english": "Next year I want to go to university.",
+   "audioUrl": "spanish/audio/es-089.mp3"
+  },
+  {
+   "id": "es-090",
+   "topic": "making-plans",
+   "order": 10,
+   "spanish": "Algún día me gustaría diseñar un coche.",
+   "english": "Someday I’d like to design a car.",
+   "audioUrl": "spanish/audio/es-090.mp3"
+  },
+  {
+   "id": "es-091",
+   "topic": "opinions-reasons",
+   "order": 1,
+   "spanish": "Prefiero dibujar a mano.",
+   "english": "I prefer drawing by hand.",
+   "audioUrl": "spanish/audio/es-091.mp3"
+  },
+  {
+   "id": "es-092",
+   "topic": "opinions-reasons",
+   "order": 2,
+   "spanish": "Me gusta dibujar porque me ayuda a relajarme.",
+   "english": "I like drawing because it helps me relax.",
+   "audioUrl": "spanish/audio/es-092.mp3"
+  },
+  {
+   "id": "es-093",
+   "topic": "opinions-reasons",
+   "order": 3,
+   "spanish": "Prefiero ver películas en el cine.",
+   "english": "I prefer watching films at the cinema.",
+   "audioUrl": "spanish/audio/es-093.mp3"
+  },
+  {
+   "id": "es-094",
+   "topic": "opinions-reasons",
+   "order": 4,
+   "spanish": "En mi opinión, la primera película es mejor.",
+   "english": "In my opinion, the first film is better.",
+   "audioUrl": "spanish/audio/es-094.mp3"
+  },
+  {
+   "id": "es-095",
+   "topic": "opinions-reasons",
+   "order": 5,
+   "spanish": "El juego es difícil, pero divertido.",
+   "english": "The game is difficult, but fun.",
+   "audioUrl": "spanish/audio/es-095.mp3"
+  },
+  {
+   "id": "es-096",
+   "topic": "opinions-reasons",
+   "order": 6,
+   "spanish": "No estoy de acuerdo contigo.",
+   "english": "I don’t agree with you.",
+   "audioUrl": "spanish/audio/es-096.mp3"
+  },
+  {
+   "id": "es-097",
+   "topic": "opinions-reasons",
+   "order": 7,
+   "spanish": "Depende del día.",
+   "english": "It depends on the day.",
+   "audioUrl": "spanish/audio/es-097.mp3"
+  },
+  {
+   "id": "es-098",
+   "topic": "opinions-reasons",
+   "order": 8,
+   "spanish": "Lo que más me gusta es crear cosas.",
+   "english": "What I like most is making things.",
+   "audioUrl": "spanish/audio/es-098.mp3"
+  },
+  {
+   "id": "es-099",
+   "topic": "opinions-reasons",
+   "order": 9,
+   "spanish": "Quiero mejorar mi español para hablar con más confianza.",
+   "english": "I want to improve my Spanish so I can speak with more confidence.",
+   "audioUrl": "spanish/audio/es-099.mp3"
+  },
+  {
+   "id": "es-100",
+   "topic": "opinions-reasons",
+   "order": 10,
+   "spanish": "Al principio me costaba hablar, pero ahora me resulta más fácil.",
+   "english": "At first I found speaking difficult, but now I find it easier.",
+   "audioUrl": "spanish/audio/es-100.mp3"
+  }
+ ]
+}

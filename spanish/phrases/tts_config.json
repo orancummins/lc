@@ -1,0 +1,12 @@
+{
+ "elevenlabs_voice": "eZCjPaC4W7mcOOERqE5n",
+ "elevenlabs_model": "eleven_multilingual_v2",
+ "elevenlabs_settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.75,
+  "style": 0.15,
+  "speed": 0.95
+ },
+ "elevenlabs_format": "mp3_44100_128",
+ "voice_name": "Miquel - Spanish Podcast (Spain), added from the ElevenLabs voice library"
+}
