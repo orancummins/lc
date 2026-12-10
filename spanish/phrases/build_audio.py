@@ -47,11 +47,15 @@ def config():
 
 
 def _ctx():
-    try:
-        import certifi
-        return ssl.create_default_context(cafile=certifi.where())
-    except ImportError:
-        return ssl.create_default_context()
+    """TLS context: SSL_CERT_FILE wins (corporate proxies), then certifi, then the system store."""
+    cafile = os.environ.get("SSL_CERT_FILE")
+    if not cafile:
+        try:
+            import certifi
+            cafile = certifi.where()
+        except ImportError:
+            cafile = None
+    return ssl.create_default_context(cafile=cafile)
 
 
 def call(path, body=None, accept="application/json", timeout=90):
